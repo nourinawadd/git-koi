@@ -2,6 +2,8 @@ use git_koi::behavior::Behavior;
 use git_koi::coat::KoiBody;
 
 // The `_` arms below stop compiling if `#[non_exhaustive]` is ever removed.
+// When you add a variant, add its arm here too. If one is missing, the `_` arm
+// stays reachable and this check no longer works.
 #[deny(unreachable_patterns)]
 fn name_body(koi_body: KoiBody) -> &'static str {
     match koi_body {
